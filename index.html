@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+    <title>Midnight Blog+</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&family=Dancing+Script:wght@700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="device-wrapper">
+        <div class="iphone-frame">
+            <!-- Dynamic Island -->
+            <div class="dynamic-island"></div>
+            
+            <!-- Status Bar -->
+            <div class="status-bar">
+                <div class="time">14:16</div>
+                <div class="status-icons">
+                    <i data-lucide="signal" size="14"></i>
+                    <i data-lucide="wifi" size="14"></i>
+                    <i data-lucide="battery" size="14"></i>
+                </div>
+            </div>
+
+            <!-- Splash Screen -->
+            <div class="splash-screen" id="splashScreen">
+                <div class="stars-container"></div>
+                <div class="splash-content">
+                    <div class="splash-glow"></div>
+                    <div class="sparkles-container">
+                        <div class="sparkle s1"></div>
+                        <div class="sparkle s2"></div>
+                        <div class="sparkle s3"></div>
+                        <div class="sparkle s4"></div>
+                        <div class="sparkle s5"></div>
+                        <div class="sparkle s6"></div>
+                        <div class="sparkle s7"></div>
+                        <div class="sparkle s8"></div>
+                        <div class="sparkle s9"></div>
+                        <div class="sparkle s10"></div>
+                        <div class="sparkle s11"></div>
+                        <div class="sparkle s12"></div>
+                    </div>
+                    <img src="logo.png" alt="Midnight Logo" class="splash-logo" id="splashLogo">
+                </div>
+                <div class="splash-footer">
+                    <button class="proceed-btn" id="proceedBtn">
+                        <i data-lucide="chevron-right"></i>
+                    </button>
+                    <p class="proceed-text">Começar jornada</p>
+                </div>
+            </div>
+
+            <!-- Auth Overlay -->
+            <div class="onboarding-overlay hidden" id="authOverlay">
+                <div class="auth-container" id="loginForm">
+                    <h2 class="onboarding-title">Bem-vindo de volta</h2>
+                    <div class="input-group">
+                        <input type="email" placeholder="Email">
+                        <input type="password" placeholder="Senha">
+                    </div>
+                    <button class="primary-button" id="loginBtn">Entrar</button>
+                    <p class="auth-switch">Não tem conta? <span id="toRegister">Criar agora</span></p>
+                </div>
+                <div class="auth-container hidden" id="registerForm">
+                    <h2 class="onboarding-title">Criar Conta</h2>
+                    <div class="input-group">
+                        <input type="text" placeholder="Nome">
+                        <input type="email" placeholder="Email">
+                        <input type="password" placeholder="Senha">
+                    </div>
+                    <button class="primary-button" id="registerBtn">Cadastrar</button>
+                    <p class="auth-switch">Já tem conta? <span id="toLogin">Fazer login</span></p>
+                </div>
+            </div>
+
+            <!-- Interests Overlay -->
+            <div class="onboarding-overlay hidden" id="interestsOverlay">
+                <div class="onboarding-content">
+                    <h2 class="onboarding-title" style="margin-top: 40px;">O que você ama?</h2>
+                    <p class="onboarding-desc">Escolha seus temas favoritos para personalizar seu feed.</p>
+                    <div class="interests-grid" id="interestsGrid">
+                        <div class="interest-chip" data-interest="arte">Arte</div>
+                        <div class="interest-chip" data-interest="musica">Música</div>
+                        <div class="interest-chip" data-interest="fotografia">Fotografia</div>
+                        <div class="interest-chip" data-interest="filmes">Filmes</div>
+                        <div class="interest-chip" data-interest="natureza">Natureza</div>
+                        <div class="interest-chip" data-interest="cyberpunk">Cyberpunk</div>
+                        <div class="interest-chip" data-interest="moda">Moda</div>
+                        <div class="interest-chip" data-interest="pensamentos">Pensamentos</div>
+                        <div class="interest-chip" data-interest="anime">Anime</div>
+                        <div class="interest-chip" data-interest="design">Design</div>
+                        <div class="interest-chip" data-interest="viagens">Viagens</div>
+                        <div class="interest-chip" data-interest="minimalismo">Minimalismo</div>
+                        <div class="interest-chip" data-interest="lifestyle">Lifestyle</div>
+                        <div class="interest-chip" data-interest="tecnologia">Tecnologia</div>
+                        <div class="interest-chip" data-interest="estetica">Estética</div>
+                    </div>
+                    <button class="primary-button" id="finishInterestsBtn" style="margin-top: 30px;">Finalizar</button>
+                </div>
+            </div>
+
+            <div class="app-shell">
+                <!-- Main Header -->
+                <header class="main-header glass">
+                    <div class="header-left">
+                        <div class="logo-group">
+                            <span class="logo-m">M</span>
+                            <div class="logo-text">
+                                <h3>Midnight</h3>
+                                <p>blog+</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="header-center">
+                        <div class="search-bar">
+                            <i data-lucide="search" size="16"></i>
+                            <input type="text" placeholder="Buscar inspirações...">
+                        </div>
+                    </div>
+                    <div class="header-right">
+                        <button class="icon-btn notif-btn">
+                            <i data-lucide="bell" size="20"></i>
+                            <span class="dot-indicator"></span>
+                        </button>
+                        <div class="avatar-circle" id="profileBtn">
+                            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" alt="User">
+                        </div>
+                    </div>
+                </header>
+
+                <!-- Navigation Tabs -->
+                <nav class="tabs-nav">
+                    <div class="tabs-scroll">
+                        <div class="tab active" data-filter="all">Para você</div>
+                        <div class="tab" data-filter="all">Seguindo</div>
+                        <div class="tab" data-filter="arte">Arte</div>
+                        <div class="tab" data-filter="diario">Diário</div>
+                        <div class="tab" data-filter="lifestyle">Lifestyle</div>
+                        <div class="tab" data-filter="musica">Música</div>
+                    </div>
+                </nav>
+
+                <main class="main-feed" id="mainFeed">
+                    <!-- Column 1: Small Pins -->
+                    <div class="feed-column">
+                        <article class="pin" data-category="arte">
+                            <div class="pin-media">
+                                <img src="https://images.unsplash.com/photo-1514565131-fce0801e5785?auto=format&fit=crop&w=400&q=80" alt="Céu roxo">
+                                <div class="pin-overlay">
+                                    <p>céu em tons de roxo</p>
+                                    <button class="pin-action"><i data-lucide="star" size="14"></i></button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="pin music-pin" data-category="musica">
+                            <div class="pin-info-top">
+                                <button class="pin-action"><i data-lucide="bookmark" size="14"></i></button>
+                            </div>
+                            <div class="music-card">
+                                <div class="album-art">
+                                    <img src="https://lastfm.freetls.fastly.net/i/u/300x300/a2d5966a36d946f39386377484407b97.jpg" alt="Lord Huron">
+                                    <button class="play-btn"><i data-lucide="play" fill="currentColor"></i></button>
+                                </div>
+                                <h4>The Night We Met</h4>
+                                <p>Lord Huron</p>
+                                <div class="music-progress">
+                                    <div class="progress-bar"><div class="progress-fill"></div></div>
+                                </div>
+                                <div class="music-controls">
+                                    <i data-lucide="skip-back" size="14"></i>
+                                    <i data-lucide="pause" size="14"></i>
+                                    <i data-lucide="skip-forward" size="14"></i>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="pin music-pin" data-category="musica">
+                            <div class="pin-info-top">
+                                <button class="pin-action"><i data-lucide="bookmark" size="14"></i></button>
+                            </div>
+                            <div class="music-card">
+                                <div class="album-art">
+                                    <img src="https://lastfm.freetls.fastly.net/i/u/300x300/e6466f91f3a24128919638c4c776077c.jpg" alt="The Neighbourhood">
+                                    <button class="play-btn"><i data-lucide="play" fill="currentColor"></i></button>
+                                </div>
+                                <h4>Sweater Weather</h4>
+                                <p>The Neighbourhood</p>
+                                <div class="music-progress">
+                                    <div class="progress-bar"><div class="progress-fill"></div></div>
+                                </div>
+                                <div class="music-controls">
+                                    <i data-lucide="skip-back" size="14"></i>
+                                    <i data-lucide="pause" size="14"></i>
+                                    <i data-lucide="skip-forward" size="14"></i>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="pin quote-pin" data-category="diario">
+                            <div class="quote-content">
+                                <i data-lucide="quote" class="quote-icon"></i>
+                                <p class="quote-text">Respire. Vai dar tudo certo.</p>
+                                <div class="quote-footer">
+                                    <i data-lucide="heart" class="heart-icon"></i>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- Column 2: Large Diary and More -->
+                    <div class="feed-column large-col">
+                        <article class="diary-post" data-category="diario">
+                            <div class="post-header">
+                                <div class="post-user">
+                                    <img src="https://i.pravatar.cc/150?u=9" alt="avatar">
+                                    <div class="user-info">
+                                        <h5>@luanadiary</h5>
+                                        <span>2h</span>
+                                    </div>
+                                </div>
+                                <button class="more-btn"><i data-lucide="more-horizontal"></i></button>
+                            </div>
+                            
+                            <div class="post-image">
+                                <img src="https://images.unsplash.com/photo-1502444330042-d1a1ddf9bb5b?auto=format&fit=crop&w=600&q=80" alt="Diary night">
+                            </div>
+
+                            <div class="post-content">
+                                <h2>No meu silêncio, eu me encontro.</h2>
+                                <p>Às vezes, tudo o que a gente precisa é de um momento só nosso. Desconectar para escutar o que o coração tenta dizer faz tanto tempo.</p>
+                                <div class="post-tags">
+                                    <span class="tag">diário</span>
+                                    <span class="tag">pensamentos</span>
+                                    <span class="tag">noite</span>
+                                </div>
+                                <div class="post-social">
+                                    <div class="social-stats">
+                                        <span class="stat"><i data-lucide="smile" class="purple-fill"></i> 142</span>
+                                        <span class="stat"><i data-lucide="sparkles"></i> 68</span>
+                                        <span class="stat">😍 52</span>
+                                        <span class="stat"><i data-lucide="heart" fill="#8b5cf6"></i> 31</span>
+                                    </div>
+                                </div>
+                                <div class="post-actions">
+                                    <div class="action"><i data-lucide="message-circle"></i> <span>23 comentários</span></div>
+                                    <div class="action"><i data-lucide="repeat"></i> <span>14</span></div>
+                                    <div class="action"><i data-lucide="bookmark"></i></div>
+                                    <div class="action"><i data-lucide="share"></i></div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="pin music-pin" data-category="musica">
+                            <div class="pin-info-top">
+                                <button class="pin-action"><i data-lucide="bookmark" size="14"></i></button>
+                            </div>
+                            <div class="music-card">
+                                <div class="album-art">
+                                    <img src="https://lastfm.freetls.fastly.net/i/u/300x300/499695d36e89426f9588616196426767.jpg" alt="Kavinsky">
+                                    <button class="play-btn"><i data-lucide="play" fill="currentColor"></i></button>
+                                </div>
+                                <h4>Nightcall</h4>
+                                <p>Kavinsky</p>
+                                <div class="music-progress">
+                                    <div class="progress-bar"><div class="progress-fill"></div></div>
+                                </div>
+                                <div class="music-controls">
+                                    <i data-lucide="skip-back" size="14"></i>
+                                    <i data-lucide="pause" size="14"></i>
+                                    <i data-lucide="skip-forward" size="14"></i>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="pin music-pin" data-category="musica">
+                            <div class="pin-info-top">
+                                <button class="pin-action"><i data-lucide="bookmark" size="14"></i></button>
+                            </div>
+                            <div class="music-card">
+                                <div class="album-art">
+                                    <img src="https://lastfm.freetls.fastly.net/i/u/300x300/4e84e54823814828b184281318428318.jpg" alt="Mr.Kitty">
+                                    <button class="play-btn"><i data-lucide="play" fill="currentColor"></i></button>
+                                </div>
+                                <h4>After Dark</h4>
+                                <p>Mr.Kitty</p>
+                                <div class="music-progress">
+                                    <div class="progress-bar"><div class="progress-fill"></div></div>
+                                </div>
+                                <div class="music-controls">
+                                    <i data-lucide="skip-back" size="14"></i>
+                                    <i data-lucide="pause" size="14"></i>
+                                    <i data-lucide="skip-forward" size="14"></i>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </main>
+
+                <!-- Floating Create Button -->
+                <button class="fab-create">
+                    <div class="fab-content">
+                        <i data-lucide="plus"></i>
+                        <span>Criar post</span>
+                    </div>
+                </button>
+            </div>
+
+            <!-- Bottom Nav -->
+            <nav class="bottom-bar glass">
+                <a href="#" class="nav-item active" data-tab="home">
+                    <i data-lucide="home"></i>
+                    <span class="active-dot"></span>
+                </a>
+                <a href="#" class="nav-item" data-tab="search">
+                    <i data-lucide="search"></i>
+                </a>
+                <a href="#" class="nav-item plus-item">
+                    <div class="plus-box">
+                        <i data-lucide="plus"></i>
+                    </div>
+                </a>
+                <a href="#" class="nav-item" data-tab="messages">
+                    <i data-lucide="message-circle"></i>
+                </a>
+                <a href="#" class="nav-item" data-tab="profile">
+                    <i data-lucide="user"></i>
+                </a>
+            </nav>
+
+            <div class="home-indicator"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
